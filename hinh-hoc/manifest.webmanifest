@@ -1,0 +1,30 @@
+{
+ "id": "/hinh-hoc/",
+ "name": "Hình học 6 - 9 | Cô Yến Thy",
+ "short_name": "Hình học 6-9",
+ "description": "Lớp Hình học của cô Nguyễn Yến Thy, Tâm Trí Education",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#0C4A2B",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-vien-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
