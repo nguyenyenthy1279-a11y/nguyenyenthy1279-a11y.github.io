@@ -1,5 +1,5 @@
 /* Giúp app mở nhanh và mở được khi mạng yếu. Bài học và điểm luôn lấy mới từ máy chủ, không lưu ở đây. */
-var KHO='hinh-hoc-faa41b24',FILE=['./','cau-hinh.js','manifest.webmanifest','icon-192.png'];
+var KHO='hinh-hoc-758c11ac',FILE=['./','cau-hinh.js','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(KHO).then(function(c){return c.addAll(FILE)}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.map(function(x){if(x.indexOf('hinh-hoc-')===0&&x!==KHO)return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){

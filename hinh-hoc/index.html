@@ -99,6 +99,17 @@ s{text-decoration:none;font-style:italic;padding-top:.16em;display:inline-block;
 /* cô */
 .hv{border-top:1.5px solid var(--vien);padding:16px 0}.hv h3{font-size:19px}.hv .tt{color:var(--mo);font-size:16px}.chs label{display:inline-flex;gap:7px;align-items:center;padding:6px 12px 6px 0;min-height:40px}.chs input{width:19px;height:19px;accent-color:var(--la)}
 .luoi{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.luoi span{width:60px;border-radius:7px;background:#EDF1EE;text-align:center;font-size:13px;line-height:1.25;padding:4px 0;color:var(--mo)}.luoi span b{display:block;font-size:15px;color:var(--chu)}.luoi .r{background:#CFE7D8}.luoi .g{background:#FFE9A3}
+/* quản lý học viên */
+.ba.bon{grid-template-columns:repeat(4,1fr)}.ba b.chu{font-size:22px;line-height:1.65}.dt{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-top:30px}.dt h2{margin:0}.lop .tt{color:var(--mo)}.lop .tt a{color:var(--la);font-weight:700}
+.loc{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:16px}.loc .o{flex:1 1 150px;margin-bottom:12px}.loc .o:first-child{flex:3 1 270px}.dem{color:var(--mo)}
+.the{display:inline-block;border-radius:6px;padding:1px 9px;font-size:14px;font-weight:700;white-space:nowrap;background:#E6ECE8;color:#3A4A41}.the.r{background:#CFE7D8;color:#0C4A2B}.the.g{background:#FFE9A3;color:#5B3A00}
+.tn2{display:flex;gap:9px;align-items:center;white-space:nowrap}.tn2 i{display:block;width:74px;height:9px;border-radius:5px;background:#E1E9E4;overflow:hidden}.tn2 u{display:block;height:100%;background:var(--la)}
+.bhv{min-width:900px}.bhv th{vertical-align:middle}.lop .dt h1+.the{margin:0 auto 5px 0}.bhv th button{border:0;background:none;padding:6px 0;color:inherit;font-weight:500;white-space:nowrap}.bhv th[aria-sort] button{color:var(--la);font-weight:700}.bhv .lk{text-align:left;min-height:0;padding:0;line-height:1.35}.bhv small{display:block;color:var(--mo);font-size:14.5px;line-height:1.35}.bhv small.cq{color:var(--cam);margin-top:3px;max-width:15em}.bhv tbody tr:hover{background:#F7FBF8}
+.ho{border:1.5px solid var(--vien);border-radius:12px;padding:16px 18px;margin-top:12px}.ho h3{font-size:20px}.nut.x{background:var(--do)}.nut.x:hover{background:#A82A21}
+.ds2{list-style:none;margin:0;padding:0}.ds2 li{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding:9px 0;border-bottom:1.5px solid var(--vien);line-height:1.4}.ds2 b{font-variant-numeric:tabular-nums}.ds2 small{display:block;color:var(--mo);font-size:14.5px}
+.sd{width:auto;min-width:0;border-collapse:separate;border-spacing:0}.sd th,.sd td{text-align:center;padding:8px 11px;white-space:nowrap;vertical-align:middle}.sd tr>:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1;border-right:1.5px solid var(--vien)}.sd .lk{min-height:0;padding:0}.sd td.r{background:#CFE7D8}.sd td.g{background:#FFE9A3}.sd tfoot td{color:var(--mo)}
+@media(max-width:760px){.ba.bon{grid-template-columns:1fr 1fr}.ba.bon div{display:block;padding:12px 10px}.ba.bon div:nth-child(3){border-left:0}.ba.bon div:nth-child(n+3){border-top:1.5px solid var(--vien)}.ba.bon div:nth-child(2){border-top:0;border-left:1.5px solid var(--vien)}.ba.bon div:nth-child(4){border-left:1.5px solid var(--vien)}
+.bhv{min-width:0}.bhv thead{display:none}.bhv tbody,.bhv tr,.bhv td{display:block}.bhv tr{border-bottom:1.5px solid var(--vien);padding:12px 0}.bhv td{border:0;padding:3px 0}.bhv td[data-l]{display:grid;grid-template-columns:9.2em 1fr;gap:8px}.bhv td[data-l]:before{content:attr(data-l);color:var(--mo)}.bhv td small.cq{grid-column:2}.bhv .the{justify-self:start}.sd tr>:first-child{min-width:8.2em;max-width:9.5em;white-space:normal}.sd .lk{text-align:left;line-height:1.35}.lop .tab{justify-content:flex-start}}
 .khoa{border-top:1.5px solid var(--vien);padding:22px 0}.khoa h3{font-size:22px}.khoa .tt{color:var(--mo);margin:2px 0 12px}
 .dsb.mb button{position:relative}.dsb.mb button[aria-pressed=true]{border-color:var(--la);background:var(--nhat)}.dsb.mb button[aria-pressed=true] i{background:var(--la);color:#fff}
 .gd{columns:2;column-gap:30px;margin:10px 0;border:0;padding:0}.gd label{display:flex;gap:10px;align-items:center;min-height:42px;break-inside:avoid}.gd input,.chs input{width:20px;height:20px;accent-color:var(--la);flex:none}
@@ -363,44 +374,153 @@ PH.tn=function(n,o,b,mo,g,x){
 
 /* ===== Trang của cô ===== */
 TR.co=function(p){
-  if(S.co)return bangCo('',p.m);if(chuaNoi())return;
-  app.innerHTML='<div class="hop"><h1>Trang quản lý của cô</h1><p>Duyệt và ghi danh học sinh, mở từng bài, trình chiếu bài giải.</p><form><label class="o">Mật khẩu của cô<input name="mk" type="password" required autocomplete="current-password"></label><div class="kq"></div><button class="nut" type="submit">Vào trang quản lý</button></form></div>';
+  if(S.co)return p.hv?hoSo(p.hv):bangCo('',p.m);if(chuaNoi())return;
+  app.innerHTML='<div class="hop"><h1>Trang quản lý của cô</h1><p>Quản lý học viên, sổ điểm, mở từng bài, trình chiếu bài giải.</p><form><label class="o">Mật khẩu của cô<input name="mk" type="password" required autocomplete="current-password"></label><div class="kq"></div><button class="nut" type="submit">Vào trang quản lý</button></form></div>';
   guiMau($('form'),'coVao',function(k){S.co=k.co;dau();bangCo('')});
 };
-var tabCo='Chờ duyệt',mucCo='hs';
+var mucCo='hs';
 function chep(t,nut){var xong=function(){var c=nut.textContent;nut.textContent='Đã sao chép';setTimeout(function(){nut.textContent=c},1600)};function tay(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');xong()}catch(e){}x.remove()}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(xong,tay);else tay()}
 function hong(s,e){$('.kq',s).innerHTML='<div class="bao x" role="alert">'+esc(e.message)+'</div>'}
 function bangCo(bao,muc,moKhoa){
   if(muc)mucCo=muc;var d=dung;doi();goi('coXem').then(function(r){if(d!==dung)return;
-    app.innerHTML='<main class="lop"><h1>Trang của cô</h1><nav class="tab" aria-label="Mục quản lý">'+[['hs','Học sinh'],['kh','Khóa học, mở bài'],['tc','Trình chiếu bài giải']].map(function(t){return'<button data-m="'+t[0]+'" aria-current="'+(t[0]===mucCo)+'">'+t[1]+'</button>'}).join('')+'</nav><div id="bao">'+(bao?'<div class="bao" role="status">'+bao+'</div>':'')+'</div><div id="nd"></div><button class="lk" id="ra" style="margin-top:24px">Thoát trang quản lý</button></main>';
-    $$('.tab button').forEach(function(b){b.onclick=function(){bangCo('',b.dataset.m)}});$('#ra').onclick=function(){S.co='';S.cb={};di('chu')};
+    app.innerHTML='<main class="lop"><h1>Trang của cô</h1><nav class="tab" aria-label="Mục quản lý">'+[['hs','Học viên'],['sd','Sổ điểm'],['kh','Khóa học, mở bài'],['tc','Trình chiếu bài giải']].map(function(t){return'<button data-m="'+t[0]+'" aria-current="'+(t[0]===mucCo)+'">'+t[1]+'</button>'}).join('')+'</nav><div id="bao">'+(bao?'<div class="bao" role="status">'+bao+'</div>':'')+'</div><div id="nd"></div><button class="lk" id="ra" style="margin-top:24px">Thoát trang quản lý</button></main>';
+    $$('.tab button').forEach(function(b){b.onclick=function(){di('co',{m:b.dataset.m})}});$('#ra').onclick=function(){S.co='';S.cb={};LOC.q='';di('chu')};
     MC[mucCo]($('#nd'),r,moKhoa);
   },function(e){if(!S.co)TR.co({});else loi(e)});
 }
 var MC={};
-/* --- Học sinh --- */
+/* ===== Quản lý học viên ===== */
+var LOC={q:'',k:'',l:'',t:'Đã duyệt',sx:'ten',g:1},DIEMK='';
+function ngayTu(s){var m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(s||'');return m?(Date.now()-Date.UTC(m[1],m[2]-1,m[3],m[4]-7,m[5]))/864e5:null}
+function luc(s){var n=ngayTu(s);if(n===null)return'Chưa vào';var m=s.slice(0,10).split('-'),h=new Date(Date.now()+252e5),x=Math.round((Date.UTC(h.getUTCFullYear(),h.getUTCMonth(),h.getUTCDate())-Date.UTC(m[0],m[1]-1,m[2]))/864e5);return x<=0?'Hôm nay':x===1?'Hôm qua':x<30?x+' ngày trước':m[2]+'/'+m[1]+'/'+m[0]}
+function ngayVN(s){var m=String(s).slice(0,10).split('-');return m.length===3?m[2]+'/'+m[1]+'/'+m[0]:''}
+function thap(x){return String(Math.round(x*10)/10).replace('.',',')}
+function soLieu(h,r){
+  var o={h:h,khoa:r.khoa.filter(function(k){return h.khoa.indexOf(k.ma)>=0}),mo:[],can:[]};
+  o.khoa.forEach(function(k){k.mo.forEach(function(b){if(o.mo.indexOf(b)<0)o.mo.push(b)})});o.mo.sort(function(a,b){return a-b});
+  var D=Object.keys(h.diem);o.dat=o.mo.filter(function(b){return h.diem[b]>=r.dat}).length;o.chua=o.mo.filter(function(b){return h.diem[b]===undefined});
+  o.tb=D.length?D.reduce(function(a,b){return a+h.diem[b]},0)/D.length:null;o.ngay=ngayTu(h.gan);
+  if(h.tt==='Đã duyệt'){
+    if(!o.khoa.length)o.can.push('Chưa ghi danh khóa nào');
+    if(o.ngay===null)o.can.push('Chưa vào học lần nào');else if(o.ngay>=7)o.can.push(Math.floor(o.ngay)+' ngày chưa vào học');
+    if(o.chua.length>=3)o.can.push('Còn '+o.chua.length+' buổi chưa làm trắc nghiệm');
+    if(o.tb!==null&&o.tb<10)o.can.push('Điểm trung bình dưới 10/20')}
+  return o;
+}
+function theTT(t){return'<span class="the '+(t==='Đã duyệt'?'r':t==='Chờ duyệt'?'g':'d')+'">'+(t==='Đã duyệt'?'Đang học':t)+'</span>'}
+function thanhNho(a,b){return'<span class="tn2"><i><u style="width:'+(b?100*a/b:0)+'%"></u></i>'+a+'/'+b+'</span>'}
+function oKhoa2(r,ds){return'<fieldset class="chs" style="border:0;padding:0;margin:8px 0"><legend style="font-weight:700">Ghi danh vào khóa</legend>'+r.khoa.map(function(k){return'<label><input type="checkbox" value="'+esc(k.ma)+'"'+(ds.indexOf(k.ma)>=0?' checked':'')+'>'+esc(k.ten)+'</label>'}).join('')+'</fieldset>'}
+function chonKhoa(s){return $$('.chs input:checked',s).map(function(x){return x.value}).join(', ')}
+function haiLan(b,chu,lam){b.onclick=function(){if(b.dataset.x)lam();else{b.dataset.x=1;b.textContent=chu}}}
+function tinMo(ten,user,mk){return'Dạ cô Yến Thy gửi tài khoản học Hình của '+ten+'.\nVào học tại: https://nguyenyenthy1279-a11y.github.io/hinh-hoc/\nTên đăng nhập: '+user+'\nMật khẩu: '+mk+'\nCon đăng nhập xong nhớ đổi mật khẩu ở cuối trang Góc học tập nhé.'}
+
 MC.hs=function(n,r){
-  var H=r.hs,T=['Chờ duyệt','Đã duyệt','Tạm khóa'],tenK={};r.khoa.forEach(function(k){tenK[k.ma]=k.ten});
-  n.innerHTML='<div class="dgn">'+T.map(function(t){return'<button data-t="'+t+'" aria-current="'+(t===tabCo)+'">'+t+' ('+H.filter(function(h){return h.tt===t}).length+')</button>'}).join('')+'</div><label class="o" style="max-width:360px;margin-top:14px">Tìm theo tên<input type="search" id="tim"></label><div id="ds"></div>';
-  function oKhoa(ds){return'<fieldset class="chs" style="border:0;padding:0;margin:8px 0"><legend style="font-weight:700">Ghi danh vào khóa</legend>'+r.khoa.map(function(k){return'<label><input type="checkbox" value="'+esc(k.ma)+'"'+(ds.indexOf(k.ma)>=0?' checked':'')+'>'+esc(k.ten)+'</label>'}).join('')+'</fieldset>'}
-  function ds(){var k=$('#tim').value.trim().toLowerCase(),L=H.filter(function(h){return h.tt===tabCo&&String(h.ten).toLowerCase().indexOf(k)>=0});
-    $('#ds').innerHTML=L.length?'':'<p class="cho">'+(tabCo==='Chờ duyệt'?'Không có em nào đang chờ.':'Chưa có học sinh.')+'</p>';
-    L.forEach(function(h){var s=document.createElement('section');s.className='hv';$('#ds').appendChild(s);var B=Object.keys(h.diem),dat=B.filter(function(b){return h.diem[b]>=r.dat}).length,kh=h.khoa.filter(function(m){return tenK[m]});
-      s.innerHTML='<h3>'+esc(h.ten)+'</h3><p class="tt">Lớp '+esc(h.lop)+', Zalo phụ huynh '+esc(h.zalo)+', tên đăng nhập <b>'+esc(h.user)+'</b>. Đăng ký '+esc(h.ngay)+'.</p>'+(h.tt==='Đã duyệt'?'<p>'+(kh.length?'Khóa: <b>'+kh.map(function(m){return esc(tenK[m])}).join('</b>, <b>')+'</b>.':'<b style="color:var(--do)">Chưa ghi danh vào khóa nào.</b>')+' Đã đạt <b>'+dat+'</b> buổi. Vào học gần nhất: '+(esc(h.gan)||'chưa vào')+'.</p>':'')+'<div class="kq"></div>'+
-      (h.tt==='Đã duyệt'?'<details><summary class="lk" style="cursor:pointer">Xem tiến bộ, đổi khóa, nhắn em</summary><div class="luoi">'+(B.length?B.map(function(b){return'<span class="'+(h.diem[b]>=r.dat?'r':'g')+'">Buổi '+b+'<b>'+h.diem[b]+'</b></span>'}).join(''):'Em chưa làm bài trắc nghiệm nào.')+'</div>'+oKhoa(h.khoa)+'<label class="o">Lời nhắn hiện ở góc học tập của em<textarea rows="2" maxlength="300">'+esc(h.nhan)+'</textarea></label><div class="hang"><button class="nut nho" data-v="luu">Lưu</button><button class="nut nho p" data-v="bc">Sao chép báo cáo gửi phụ huynh</button><button class="nut nho p" data-v="mk">Cấp lại mật khẩu</button><button class="nut nho p" data-v="khoa">Tạm khóa</button></div></details>':
-      oKhoa(h.khoa)+'<div class="hang"><button class="nut nho" data-v="duyet">'+(h.tt==='Tạm khóa'?'Mở lại':'Duyệt và ghi danh')+'</button>'+(h.tt==='Chờ duyệt'?'<button class="nut nho p" data-v="khoa">Từ chối</button>':'')+'</div>');
-      function ch(){return $$('.chs input:checked',s).map(function(x){return x.value}).join(', ')}
-      function sua(o,t){o.ma=h.ma;return goi('coSua',o).then(function(){bangCo(t)},function(e){hong(s,e)})}
-      $$('[data-v]',s).forEach(function(b){b.onclick=function(){var v=b.dataset.v;
-        if(v==='duyet'){if(!ch())return hong(s,{message:'Cô chọn khóa để ghi danh em ấy nhé.'});b.disabled=true;sua({tt:'Đã duyệt',khoa:ch()},'Đã duyệt và ghi danh <b>'+esc(h.ten)+'</b>. Tin nhắn mẫu gửi phụ huynh: “Dạ cô đã mở tài khoản học Hình cho con. Con đăng nhập bằng tên <b>'+esc(h.user)+'</b> và mật khẩu con đã đặt nhé.”')}
-        if(v==='luu')sua({khoa:ch(),nhan:$('textarea',s).value},'Đã lưu cho '+esc(h.ten)+'.');
-        if(v==='khoa'){if(b.dataset.x)sua({tt:'Tạm khóa'},'Đã chuyển '+esc(h.ten)+' sang mục Tạm khóa.');else{b.dataset.x=1;b.textContent='Bấm lần nữa để chắc chắn'}}
-        if(v==='mk'){if(!b.dataset.x){b.dataset.x=1;b.textContent='Bấm lần nữa để cấp lại';return}goi('coDatLai',{ma:h.ma}).then(function(k){b.hidden=true;$('.kq',s).innerHTML='<div class="bao k">Mật khẩu mới của '+esc(h.ten)+': <b>'+k.mk+'</b>. Cô gửi cho em, dặn em đổi lại sau khi vào.</div>'},function(e){hong(s,e)})}
-        if(v==='bc')goi('coChiTiet',{ma:h.ma}).then(function(t){var K=tinh(t),o=Object.keys(K).filter(function(b){return K[b].cao>=0}).slice(-5);chep('Dạ cô gửi kết quả học Hình của '+h.ten+':\n'+(o.length?o.map(function(b){var x=K[b];return'- Buổi '+b+' ('+BUOI[b-1]+'): trắc nghiệm cao nhất '+x.cao+'/20'+(x.n?'; 5 câu khởi động trước khi học đúng '+x.truoc+', sau khi học đúng '+x.sau:'')}).join('\n'):'- Con chưa làm bài trắc nghiệm nào.')+'\nTổng cộng con đã đạt '+dat+' buổi.',b)},function(e){hong(s,e)});
-      }})})}
-  $('#tim').oninput=ds;$$('.dgn button',n).forEach(function(b){b.onclick=function(){tabCo=b.dataset.t;$$('.dgn button',n).forEach(function(x){x.setAttribute('aria-current',x===b)});ds()}});ds();
+  var X=r.hs.map(function(h){return soLieu(h,r)}),cho=X.filter(function(o){return o.h.tt==='Chờ duyệt'}),hoc=X.filter(function(o){return o.h.tt==='Đã duyệt'}),can=hoc.filter(function(o){return o.can.length}),tuan=hoc.filter(function(o){return o.ngay!==null&&o.ngay<7}).length;
+  if(!r.khoa.some(function(k){return k.ma===LOC.k}))LOC.k='';
+  n.innerHTML='<div class="ba bon"><div><b>'+hoc.length+'</b><span>học viên đang học</span></div><div><b>'+tuan+'</b><span>em vào học trong 7 ngày qua</span></div><div><b>'+can.length+'</b><span>em cần cô quan tâm</span></div><div><b>'+cho.length+'</b><span>em chờ cô duyệt</span></div></div>'+
+  (cho.length?'<h2>Chờ cô duyệt</h2><div id="cd"></div>':'')+
+  '<div class="dt"><h2>Danh sách học viên</h2><div class="hang"><button class="nut nho" id="them">Thêm học viên</button><button class="nut nho p" id="xuat">Tải về Excel</button></div></div><div id="ft"></div>'+
+  '<div class="loc"><label class="o">Tìm theo tên, tên đăng nhập, Zalo<input type="search" id="q" value="'+esc(LOC.q)+'"></label><label class="o">Khóa<select id="k"><option value="">Tất cả khóa</option>'+r.khoa.map(function(k){return'<option value="'+esc(k.ma)+'"'+(LOC.k===k.ma?' selected':'')+'>'+esc(k.ten)+'</option>'}).join('')+'</select></label><label class="o">Lớp<select id="l"><option value="">Tất cả</option>'+[6,7,8,9].map(function(l){return'<option'+(LOC.l===''+l?' selected':'')+'>'+l+'</option>'}).join('')+'</select></label><label class="o">Trạng thái<select id="t">'+[['Đã duyệt','Đang học'],['can','Cần quan tâm'],['Tạm khóa','Tạm khóa'],['','Tất cả']].map(function(t){return'<option value="'+t[0]+'"'+(LOC.t===t[0]?' selected':'')+'>'+t[1]+'</option>'}).join('')+'</select></label></div><p class="dem" role="status"></p><div id="bg"></div>';
+  cho.forEach(function(o){var h=o.h,s=document.createElement('section');s.className='hv';$('#cd',n).appendChild(s);
+    s.innerHTML='<h3>'+esc(h.ten)+'</h3><p class="tt">Lớp '+esc(h.lop)+', Zalo phụ huynh '+esc(h.zalo)+', tên đăng nhập <b>'+esc(h.user)+'</b>. Đăng ký '+ngayVN(h.ngay)+'.</p><div class="kq"></div>'+oKhoa2(r,h.khoa)+'<div class="hang"><button class="nut nho a1">Duyệt và ghi danh</button><button class="nut nho p a2">Từ chối</button></div>';
+    $('.a1',s).onclick=function(){var k=chonKhoa(s),b=this;if(!k)return hong(s,{message:'Cô chọn khóa để ghi danh em ấy nhé.'});b.disabled=true;goi('coSua',{ma:h.ma,tt:'Đã duyệt',khoa:k}).then(function(){bangCo('Đã duyệt và ghi danh <b>'+esc(h.ten)+'</b>. Tin nhắn mẫu gửi phụ huynh: “Dạ cô đã mở tài khoản học Hình cho con. Con đăng nhập bằng tên <b>'+esc(h.user)+'</b> và mật khẩu con đã đặt nhé.”')},function(e){b.disabled=false;hong(s,e)})};
+    haiLan($('.a2',s),'Bấm lần nữa để từ chối',function(){goi('coSua',{ma:h.ma,tt:'Tạm khóa'}).then(function(){bangCo('Đã từ chối '+esc(h.ten)+'. Em này nằm ở trạng thái Tạm khóa.')},function(e){hong(s,e)})})});
+  var COTS=[['ten','Học viên'],['lop','Lớp'],['khoa','Khóa'],['dat','Buổi đã đạt'],['tb','Điểm trung bình'],['ngay','Vào học gần nhất'],['','Trạng thái']];
+  function gt(o,c){return c==='ten'?String(o.h.ten).trim().split(/\s+/).reverse().join(' ').toLowerCase():c==='lop'?+o.h.lop:c==='khoa'?o.khoa.map(function(k){return k.ten}).join(', '):c==='dat'?o.dat:c==='tb'?(o.tb===null?-1:o.tb):(o.ngay===null?1e9:o.ngay)}
+  function ds(){var q=LOC.q.trim().toLowerCase();
+    return X.filter(function(o){var h=o.h;return h.tt!=='Chờ duyệt'&&(!LOC.t||(LOC.t==='can'?o.can.length:h.tt===LOC.t))&&(!LOC.k||h.khoa.indexOf(LOC.k)>=0)&&(!LOC.l||h.lop===LOC.l)&&(!q||(h.ten+' '+h.user+' '+h.zalo).toLowerCase().indexOf(q)>=0)}).sort(function(a,b){var x=gt(a,LOC.sx),y=gt(b,LOC.sx);return(typeof x==='string'?x.localeCompare(y,'vi'):x-y)*LOC.g})}
+  function ve(){var L=ds();$('.dem',n).textContent=L.length+' học viên';
+    $('#bg',n).innerHTML=!L.length?'<p class="cho">'+(X.length===cho.length?'Chưa có học viên nào. Cô bấm Thêm học viên, hoặc duyệt em đã đăng ký.':'Không có học viên nào khớp với bộ lọc.')+'</p>':'<div class="cuon"><table class="bhv"><thead><tr>'+COTS.map(function(c){return'<th scope="col"'+(c[0]&&c[0]===LOC.sx?' aria-sort="'+(LOC.g>0?'ascending':'descending')+'"':'')+'>'+(c[0]?'<button data-sx="'+c[0]+'">'+c[1]+(c[0]===LOC.sx?(LOC.g>0?' ▲':' ▼'):'')+'</button>':c[1])+'</th>'}).join('')+'</tr></thead><tbody>'+L.map(function(o){var h=o.h;return'<tr><td><button class="lk" data-hv="'+esc(h.ma)+'">'+esc(h.ten)+'</button><small>'+esc(h.user)+'</small></td><td data-l="Lớp">'+esc(h.lop)+'</td><td data-l="Khóa">'+(o.khoa.map(function(k){return esc(k.ten)}).join('<br>')||'Chưa có')+'</td><td data-l="Buổi đã đạt">'+thanhNho(o.dat,o.mo.length)+'</td><td data-l="Điểm trung bình">'+(o.tb===null?'Chưa có':'<span><b>'+thap(o.tb)+'</b>/20</span>')+'</td><td data-l="Vào học gần nhất">'+luc(h.gan)+'</td><td data-l="Trạng thái">'+theTT(h.tt)+(o.can.length?'<small class="cq">'+o.can.join('. ')+'</small>':'')+'</td></tr>'}).join('')+'</tbody></table></div>';
+    $$('[data-sx]',n).forEach(function(b){b.onclick=function(){var c=b.dataset.sx;if(LOC.sx===c)LOC.g=-LOC.g;else{LOC.sx=c;LOC.g=1}ve();$('[data-sx="'+c+'"]',n).focus()}});
+    $$('[data-hv]',n).forEach(function(b){b.onclick=function(){di('co',{m:'hs',hv:b.dataset.hv})}})}
+  [['q','q'],['k','k'],['l','l'],['t','t']].forEach(function(x){$('#'+x[0],n).oninput=function(){LOC[x[1]]=this.value;ve()}});
+  $('#them',n).onclick=function(){formThem($('#ft',n),r)};
+  $('#xuat',n).onclick=function(){taiXlsx('Danh sach hoc vien',[['Họ tên','Lớp','Tên đăng nhập','Zalo phụ huynh','Khóa','Buổi đã mở','Buổi đã đạt','Điểm trung bình (trên 20)','Vào học gần nhất','Trạng thái','Cần quan tâm']].concat(ds().map(function(o){var h=o.h;return[h.ten,+h.lop,h.user,h.zalo,o.khoa.map(function(k){return k.ten}).join(', '),o.mo.length,o.dat,o.tb===null?'':Math.round(o.tb*10)/10,h.gan,h.tt==='Đã duyệt'?'Đang học':h.tt,o.can.join('. ')]})))};
+  ve();
 };
+function formThem(s,r){
+  if(s.innerHTML){s.innerHTML='';return}
+  s.innerHTML='<form class="ho"><h3>Thêm học viên</h3><p class="tt">Web tự tạo tên đăng nhập và mật khẩu, em vào học được ngay, không cần duyệt.</p><div class="loc"><label class="o">Họ và tên<input name="ten" maxlength="60"></label><label class="o">Lớp<select name="lop"><option value="">Chọn lớp</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label class="o">Zalo phụ huynh<input name="zalo" inputmode="tel" maxlength="15"></label></div><details><summary class="lk" style="cursor:pointer">Thêm nhiều em một lúc</summary><label class="o">Mỗi em một dòng: họ tên, lớp, Zalo phụ huynh<small>Tối đa 30 em mỗi lần. Dán từ Excel cũng được.</small><textarea name="nhieu" rows="5" placeholder="Nguyễn Văn A, 7, 0901234567"></textarea></label></details>'+oKhoa2(r,LOC.k?[LOC.k]:[])+'<div class="kq"></div><div class="hang"><button class="nut nho" type="submit">Tạo tài khoản</button><button class="nut nho p" type="button" id="dong">Đóng</button></div></form>';
+  var f=$('form',s);f.ten.focus();$('#dong',s).onclick=function(){s.innerHTML=''};
+  f.onsubmit=function(e){e.preventDefault();var ds=[],sai='';
+    if(f.ten.value.trim()||f.zalo.value.trim())ds.push({ten:f.ten.value,lop:f.lop.value,zalo:f.zalo.value});
+    f.nhieu.value.split('\n').forEach(function(l){if(!l.trim())return;var p=l.split(/[,;\t]/).map(function(x){return x.trim()});if(p.length<2||!/^[6-9]/.test(p[1]))sai=sai||l;ds.push({ten:p[0],lop:(p[1]||'').charAt(0),zalo:/^[1-9]\d{8}$/.test(p[2]||'')?'0'+p[2]:p[2]||''})});
+    if(sai)return hong(s,{message:'Dòng “'+sai+'” chưa đúng. Cô viết theo mẫu: họ tên, lớp, Zalo.'});
+    if(!ds.length)return hong(s,{message:'Cô điền họ tên học viên nhé.'});if(ds.length>30)return hong(s,{message:'Mỗi lần thêm tối đa 30 em. Cô chia làm nhiều lần nhé.'});
+    if(!chonKhoa(s))return hong(s,{message:'Cô chọn khóa để ghi danh nhé.'});
+    var b=$('button[type=submit]',s);b.disabled=true;b.textContent='Đang tạo…';
+    goi('coThemEm',{ds:ds,khoa:chonKhoa(s)}).then(function(k){
+      s.innerHTML='<div class="ho"><h3>'+(k.moi.length?'Đã tạo '+k.moi.length+' tài khoản':'Chưa tạo tài khoản nào')+'</h3>'+(k.trung.length?'<div class="bao k">Đã có trong danh sách nên bỏ qua: '+k.trung.map(esc).join(', ')+'.</div>':'')+(k.moi.length?'<div class="bao k"><b>Mật khẩu chỉ hiện một lần này.</b> Cô sao chép và gửi cho phụ huynh trước khi đóng.</div><div class="cuon"><table><thead><tr><th>Học viên</th><th>Tên đăng nhập</th><th>Mật khẩu</th><th></th></tr></thead><tbody>'+k.moi.map(function(x,i){return'<tr><td>'+esc(x.ten)+'</td><td><b>'+esc(x.user)+'</b></td><td><b>'+esc(x.mk)+'</b></td><td><button class="nut nho p" data-i="'+i+'">Sao chép tin gửi Zalo</button></td></tr>'}).join('')+'</tbody></table></div>':'')+'<div class="hang" style="margin-top:12px"><button class="nut nho" id="xong">Xong, về danh sách</button></div></div>';
+      $$('[data-i]',s).forEach(function(z){var x=k.moi[z.dataset.i];z.onclick=function(){chep(tinMo(x.ten,x.user,x.mk),z)}});$('#xong',s).onclick=function(){bangCo('')}
+    },function(e){b.disabled=false;b.textContent='Tạo tài khoản';hong(s,e)})};
+}
+
+/* --- Hồ sơ một học viên --- */
+function hoSo(ma,bao){
+  var d=dung;doi();
+  Promise.all([goi('coXem'),goi('coChiTiet',{ma:ma})]).then(function(z){if(d!==dung)return;
+    var r=z[0],t=z[1],h=r.hs.filter(function(x){return x.ma===ma})[0];if(!h)return bangCo('Không tìm thấy học viên này.','hs');
+    var o=soLieu(h,r),K=tinh(t),B=o.mo.slice(),yeu=[],tl=[],them=0,hocd=h.tt==='Đã duyệt';
+    Object.keys(K).forEach(function(b){if(B.indexOf(+b)<0)B.push(+b);var x=K[b];if(x.n)them+=x.sau-x.truoc;if(x.cuoi)Object.keys(x.cuoi.ct.dang).forEach(function(g){var v=x.cuoi.ct.dang[g];if(v[0]/v[1]<.8)yeu.push([b,g,v])})});B.sort(function(a,b){return a-b});
+    yeu.sort(function(a,b){return a[2][0]/a[2][1]-b[2][0]/b[2][1]});
+    Object.keys(t.tl).forEach(function(b){Object.keys(t.tl[b]).forEach(function(k){if(t.tl[b][k]>1)tl.push([+b,k,t.tl[b][k]])})});tl.sort(function(a,b){return b[2]-a[2]||a[0]-b[0]});
+    app.innerHTML='<main class="lop"><button class="lk" id="ve">Về danh sách học viên</button><div class="dt" style="margin-top:4px"><h1>'+esc(h.ten)+'</h1>'+theTT(h.tt)+'</div><p class="tt">Lớp '+esc(h.lop)+(h.zalo?', Zalo phụ huynh <a href="https://zalo.me/'+esc(h.zalo)+'" target="_blank" rel="noopener">'+esc(h.zalo)+'</a>':'')+', tên đăng nhập <b>'+esc(h.user)+'</b>, vào lớp '+ngayVN(h.ngay)+'</p>'+(bao?'<div class="bao" role="status">'+bao+'</div>':'')+(o.can.length?'<div class="bao k"><b>Cần cô quan tâm:</b> '+o.can.join('. ')+'.</div>':'')+
+    '<div class="ba bon"><div><b>'+o.dat+'/'+o.mo.length+'</b><span>buổi đã đạt, trong các buổi cô mở</span></div><div><b>'+(o.tb===null?'–':thap(o.tb))+'</b><span>điểm trung bình, trên 20</span></div><div><b>'+(them>0?'+'+them:them)+'</b><span>câu đúng thêm sau khi học, so với khởi động</span></div><div><b class="chu">'+luc(h.gan)+'</b><span>vào học gần nhất</span></div></div>'+
+    '<div class="hang" style="margin-top:16px"><button class="nut nho" id="bc">Sao chép báo cáo gửi phụ huynh</button></div>'+
+    '<h2>Kết quả từng buổi</h2>'+(B.length?'<div class="cuon"><table><thead><tr><th>Buổi</th><th>Trước khi học</th><th>Sau khi học</th><th>Điểm cao nhất</th><th>Số lần làm</th><th>Làm gần nhất</th></tr></thead><tbody>'+B.map(function(b){var x=K[b];return'<tr><td><b>'+b+'.</b> '+BUOI[b-1]+'</td>'+(!x||x.cao<0?'<td>'+(x&&x.kd?x.kd.dung+'/'+x.kd.tong:'')+'</td><td></td><td colspan="3" style="color:var(--mo)">'+(x?'Đang học, chưa làm trắc nghiệm':'Chưa học')+'</td>':'<td>'+(x.n?x.truoc+'/'+x.n:'')+'</td><td>'+(x.n?x.sau+'/'+x.n:'')+'</td><td><b>'+x.cao+'/20</b> '+(x.cao>=r.dat?'<span class="the r">Đạt</span>':'<span class="the g">Chưa đạt</span>')+'</td><td>'+x.lan.length+'</td><td>'+luc(x.cuoi.luc)+'</td>')+'</tr>'}).join('')+'</tbody></table></div>':'<p class="tt">Cô chưa mở buổi nào cho khóa của em này.</p>')+
+    '<div class="hai" style="align-items:start;gap:0 44px"><div><h2>Dạng còn yếu</h2>'+(yeu.length?'<ul class="ds2">'+yeu.slice(0,8).map(function(y){return'<li><b>'+y[2][0]+'/'+y[2][1]+'</b><span>'+DANG[y[0]-1][y[1]-1]+'<small>Buổi '+y[0]+', lần làm gần nhất</small></span></li>'}).join('')+'</ul>':'<p class="tt">'+(o.tb===null?'Chưa có bài làm để đánh giá.':'Không có dạng nào dưới 80% câu đúng.')+'</p>')+'</div><div><h2>Bài tự luận em cần giúp</h2>'+(tl.length?'<ul class="ds2">'+tl.slice(0,12).map(function(y){var k=y[1].split('.');return'<li><b>'+(y[2]===3?'Chưa làm được':'Cần gợi ý')+'</b><span>Dạng '+k[0]+', bài '+k[1]+'<small>Buổi '+y[0]+'. '+BUOI[y[0]-1]+'</small></span></li>'}).join('')+'</ul>':'<p class="tt">Em chưa đánh dấu bài nào cần giúp.</p>')+'</div></div>'+
+    '<h2>Khóa học và lời nhắn</h2><section class="ho" id="s1">'+oKhoa2(r,h.khoa)+'<label class="o">Lời nhắn hiện ở góc học tập của em<textarea rows="2" maxlength="300">'+esc(h.nhan)+'</textarea></label><div class="kq"></div><button class="nut nho">Lưu khóa và lời nhắn</button></section>'+
+    '<h2>Thông tin học viên</h2><form class="ho" id="s2"><div class="loc"><label class="o">Họ và tên<input name="ten" required maxlength="60" value="'+esc(h.ten)+'"></label><label class="o">Lớp<select name="lop">'+[6,7,8,9].map(function(l){return'<option'+(h.lop===''+l?' selected':'')+'>'+l+'</option>'}).join('')+'</select></label><label class="o">Zalo phụ huynh<input name="zalo" inputmode="tel" maxlength="15" value="'+esc(h.zalo)+'"></label></div><div class="kq"></div><button class="nut nho" type="submit">Lưu thông tin</button></form>'+
+    '<h2>Tài khoản</h2><section class="ho" id="s3"><div class="kq"></div><div class="hang">'+(hocd?'<button class="nut nho p" id="mk">Cấp lại mật khẩu</button><button class="nut nho p" id="kh">Tạm khóa</button>':'<button class="nut nho" id="ml">Cho vào học</button><button class="nut nho x" id="xo">Xóa học viên</button>')+'</div>'+(hocd?'':'<p class="tt" style="margin-top:8px">Xóa học viên là xóa cả kết quả học, không lấy lại được.</p>')+'</section></main>';
+    $('#ve').onclick=function(){di('co',{m:'hs'})};
+    $('#bc').onclick=function(){var q=Object.keys(K).filter(function(b){return K[b].cao>=0}).slice(-5);chep('Dạ cô gửi kết quả học Hình của '+h.ten+':\n'+(q.length?q.map(function(b){var x=K[b];return'- Buổi '+b+' ('+BUOI[b-1]+'): trắc nghiệm cao nhất '+x.cao+'/20'+(x.n?'; '+x.n+' câu khởi động trước khi học đúng '+x.truoc+', sau khi học đúng '+x.sau:'')}).join('\n'):'- Con chưa làm bài trắc nghiệm nào.')+'\nCon đã đạt '+o.dat+'/'+o.mo.length+' buổi cô mở.'+(yeu.length?'\nCon cần luyện thêm: '+yeu.slice(0,2).map(function(y){return DANG[y[0]-1][y[1]-1].replace(/<[^>]+>/g,'')}).join('; ')+'.':''),this)};
+    function luu(s,viec,du,chu){return function(){du=typeof du==='function'?du():du;du.ma=ma;goi(viec,du).then(function(){dung++;hoSo(ma,chu);window.scrollTo(0,0)},function(e){hong(s,e)})}}
+    var s1=$('#s1'),s2=$('#s2'),s3=$('#s3');
+    $('.nut',s1).onclick=function(){luu(s1,'coSua',{khoa:chonKhoa(s1),nhan:$('textarea',s1).value},'Đã lưu khóa học và lời nhắn.')()};
+    s2.onsubmit=function(e){e.preventDefault();luu(s2,'coSuaEm',{ten:s2.ten.value,lop:s2.lop.value,zalo:s2.zalo.value},'Đã lưu thông tin học viên.')()};
+    if(hocd){haiLan($('#mk'),'Bấm lần nữa để cấp lại',function(){goi('coDatLai',{ma:ma}).then(function(k){$('#mk').hidden=true;$('.kq',s3).innerHTML='<div class="bao k">Mật khẩu mới: <b>'+k.mk+'</b>. Mật khẩu chỉ hiện một lần này. <button class="lk" id="cm">Sao chép tin gửi Zalo</button></div>';$('#cm').onclick=function(){chep(tinMo(h.ten,h.user,k.mk),this)}},function(e){hong(s3,e)})});
+      haiLan($('#kh'),'Bấm lần nữa để tạm khóa',luu(s3,'coSua',{tt:'Tạm khóa'},'Đã tạm khóa. Em này bị thoát ra và không vào học được nữa.'))}
+    else{$('#ml').onclick=luu(s3,'coSua',{tt:'Đã duyệt'},'Đã cho '+esc(h.ten)+' vào học.');
+      haiLan($('#xo'),'Bấm lần nữa để xóa hẳn',function(){goi('coXoaEm',{ma:ma}).then(function(){dung++;try{history.replaceState({t:'co',p:{m:'hs'}},'')}catch(e){}bangCo('Đã xóa học viên '+esc(h.ten)+'.','hs')},function(e){hong(s3,e)})})}
+  },function(e){if(d!==dung)return;if(!S.co)TR.co({});else loi(e)});
+}
+
+/* --- Sổ điểm --- */
+MC.sd=function(n,r){
+  if(!r.khoa.length){n.innerHTML='<p class="cho">Chưa có khóa học nào.</p>';return}
+  var hoc=r.hs.filter(function(h){return h.tt==='Đã duyệt'}),so=function(k){return hoc.filter(function(h){return h.khoa.indexOf(k.ma)>=0}).length};
+  if(!r.khoa.some(function(k){return k.ma===DIEMK}))DIEMK=r.khoa.slice().sort(function(a,b){return so(b)-so(a)})[0].ma;
+  n.innerHTML='<div class="dt"><label class="o" style="margin:0;min-width:min(100%,340px)">Khóa<select id="k">'+r.khoa.map(function(k){return'<option value="'+esc(k.ma)+'"'+(k.ma===DIEMK?' selected':'')+'>'+esc(k.ten)+' ('+so(k)+' em)</option>'}).join('')+'</select></label><button class="nut nho p" id="xuat">Tải về Excel</button></div><p class="tt" style="margin:12px 0">Điểm trắc nghiệm cao nhất của từng buổi, trên 20. Xanh: đạt (từ '+r.dat+'). Vàng: chưa đạt. Ô trống: chưa làm. Bấm tên em để xem hồ sơ.</p><div id="bg"></div>';
+  function ve(){var k=r.khoa.filter(function(x){return x.ma===DIEMK})[0],E=hoc.filter(function(h){return h.khoa.indexOf(k.ma)>=0}).sort(function(a,b){var t=function(h){return String(h.ten).trim().split(/\s+/).reverse().join(' ')};return t(a).localeCompare(t(b),'vi')}),B=k.buoi.filter(function(b){return k.mo.indexOf(b)>=0||E.some(function(h){return h.diem[b]!==undefined})});
+    function tb(a){a=a.filter(function(x){return x!==undefined});return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null}
+    var hang=E.map(function(h){return tb(B.map(function(b){return h.diem[b]}))}),cot=B.map(function(b){return tb(E.map(function(h){return h.diem[b]}))});
+    $('#xuat',n).hidden=!E.length||!B.length;
+    $('#bg',n).innerHTML=!E.length?'<p class="cho">Khóa này chưa có học viên.</p>':!B.length?'<p class="cho">Khóa này chưa mở buổi nào.</p>':'<div class="cuon"><table class="sd"><thead><tr><th scope="col">Học viên</th>'+B.map(function(b){return'<th scope="col" title="'+esc(BUOI[b-1].replace(/<[^>]+>/g,''))+'">Buổi '+b+'</th>'}).join('')+'<th scope="col">Trung bình</th></tr></thead><tbody>'+E.map(function(h,i){return'<tr><th scope="row"><button class="lk" data-hv="'+esc(h.ma)+'">'+esc(h.ten)+'</button></th>'+B.map(function(b){var x=h.diem[b];return'<td class="'+(x===undefined?'':x>=r.dat?'r':'g')+'">'+(x===undefined?'':x)+'</td>'}).join('')+'<td><b>'+(hang[i]===null?'':thap(hang[i]))+'</b></td></tr>'}).join('')+'</tbody><tfoot><tr><th scope="row">Trung bình khóa</th>'+cot.map(function(x){return'<td>'+(x===null?'':thap(x))+'</td>'}).join('')+'<td></td></tr><tr><th scope="row">Đã làm</th>'+B.map(function(b){return'<td>'+E.filter(function(h){return h.diem[b]!==undefined}).length+'/'+E.length+'</td>'}).join('')+'<td></td></tr></tfoot></table></div>';
+    $$('[data-hv]',n).forEach(function(b){b.onclick=function(){di('co',{m:'hs',hv:b.dataset.hv})}});
+    $('#xuat',n).onclick=function(){taiXlsx('So diem '+k.ten,[['Học viên','Lớp'].concat(B.map(function(b){return'Buổi '+b}),['Trung bình'])].concat(E.map(function(h,i){return[h.ten,+h.lop].concat(B.map(function(b){return h.diem[b]===undefined?'':h.diem[b]}),[hang[i]===null?'':Math.round(hang[i]*10)/10])})))}}
+  $('#k',n).onchange=function(){DIEMK=this.value;ve()};ve();
+};
+
+/* --- Xuất file Excel, không cần thư viện --- */
+function taiXlsx(ten,R){
+  var en=new TextEncoder(),X=function(s){return esc(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'')},cot=function(i){return(i>25?String.fromCharCode(64+Math.floor(i/26)):'')+String.fromCharCode(65+i%26)};
+  var sh='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>'+R[0].map(function(_,i){var w=R.reduce(function(a,l){return Math.max(a,String(l[i]).length)},6);return'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+Math.min(48,w+3)+'" customWidth="1"/>'}).join('')+'</cols><sheetData>'+R.map(function(l,i){return'<row r="'+(i+1)+'">'+l.map(function(v,j){var a=' r="'+cot(j)+(i+1)+'"'+(i?'':' s="1"');return v===''||v==null?'':typeof v==='number'?'<c'+a+'><v>'+v+'</v></c>':'<c'+a+' t="inlineStr"><is><t xml:space="preserve">'+X(v)+'</t></is></c>'}).join('')+'</row>'}).join('')+'</sheetData></worksheet>';
+  var dx='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',rl='http://schemas.openxmlformats.org/officeDocument/2006/relationships',F=[
+   ['[Content_Types].xml',dx+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+   ['_rels/.rels',dx+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+rl+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+   ['xl/workbook.xml',dx+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="'+rl+'"><sheets><sheet name="Học viên" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+   ['xl/_rels/workbook.xml.rels',dx+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+rl+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+rl+'/styles" Target="styles.xml"/></Relationships>'],
+   ['xl/styles.xml',dx+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>'],
+   ['xl/worksheets/sheet1.xml',sh]];
+  var T=[],i,j,c;for(i=0;i<256;i++){c=i;for(j=0;j<8;j++)c=c&1?0xEDB88320^c>>>1:c>>>1;T[i]=c>>>0}
+  function so(v,b){var o=[];while(b--){o.push(v&255);v>>>=8}return o}
+  var ra=[],md=[],vt=0;F.forEach(function(f){var t=en.encode(f[0]),d=en.encode(f[1]),k=-1;for(var i=0;i<d.length;i++)k=T[(k^d[i])&255]^k>>>8;k=(k^-1)>>>0;
+    var h=[].concat(so(20,2),so(2048,2),so(0,2),so(0,2),so(33,2),so(k,4),so(d.length,4),so(d.length,4),so(t.length,2),so(0,2));
+    ra.push(new Uint8Array([80,75,3,4].concat(h)),t,d);md.push(new Uint8Array([80,75,1,2,20,0].concat(h,so(0,2),so(0,2),so(0,2),so(0,4),so(vt,4))),t);vt+=30+t.length+d.length});
+  var l=md.reduce(function(a,x){return a+x.length},0),B=new Blob(ra.concat(md,[new Uint8Array([80,75,5,6,0,0,0,0].concat(so(F.length,2),so(F.length,2),so(l,4),so(vt,4),[0,0]))]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(B);a.download=ten.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^\w .-]+/g,'')+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5e3);
+}
 /* --- Khóa học: ghi danh, mở từng buổi --- */
 MC.kh=function(n,r,moKhoa){
   var hoc=r.hs.filter(function(h){return h.tt==='Đã duyệt'});
