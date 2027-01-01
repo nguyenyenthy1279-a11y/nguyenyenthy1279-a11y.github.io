@@ -136,6 +136,11 @@ var CH=[['Chặng 1','Hình học lớp 6',1,8],['Chặng 2','Hình học lớp 
 var S={phien:'',co:'',cb:{},tq:null,b:{}};
 try{S.phien=localStorage.getItem('hh_phien')||''}catch(e){}
 function nho(p){S.phien=p;S.tq=null;S.b={};try{p?localStorage.setItem('hh_phien',p):localStorage.removeItem('hh_phien')}catch(e){}}
+var LINK_ZALO='https://zalo.me/'+ZALO.replace(/\s/g,'');
+function daNoi(){return!!(window.DEMO||DIA_CHI_MAY_CHU||(window.google&&google.script))}
+function nutZalo(chu,lop){return'<a class="nut '+lop+'" target="_blank" rel="noopener" href="'+LINK_ZALO+'">'+chu+'</a>'}
+/* Chưa nối máy chủ thì mọi nút đăng ký đều mở Zalo của cô */
+function nutKy(chu,lop){return daNoi()?'<button class="nut '+lop+'" data-go="ky">'+chu+'</button>':nutZalo(chu,lop)}
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function $(s,r){return(r||app).querySelector(s)}function $$(s,r){return[].slice.call((r||app).querySelectorAll(s))}
 /* gọi máy chủ */
@@ -159,7 +164,7 @@ function di(t,p,lui){
 }
 window.addEventListener('popstate',function(e){var s=e.state||{t:S.phien?'hoc':'chu'};di(s.t,s.p,true)});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-go]');if(b)di(b.dataset.go,b.dataset.p?JSON.parse(b.dataset.p):null)});
-function dau(){goc.innerHTML=S.co?'<button class="nut nho v" data-go="co">Trang của cô</button>':S.phien?'<button class="nut nho v" data-go="hoc">Góc học tập</button>':'<button class="nut nho t" data-go="vao">Đăng nhập</button><button class="nut nho v" data-go="ky">Đăng ký học</button>'}
+function dau(){goc.innerHTML=S.co?'<button class="nut nho v" data-go="co">Trang của cô</button>':S.phien?'<button class="nut nho v" data-go="hoc">Góc học tập</button>':'<button class="nut nho t" data-go="vao">Đăng nhập</button>'+nutKy('Đăng ký học','nho v')}
 function doi(){app.innerHTML='<p class="cho" role="status">Đang mở, em chờ một chút…</p>'}
 function loi(e){app.innerHTML='<div class="hop"><div class="bao x" role="alert">'+esc(e.message)+'</div><button class="nut" data-go="'+(S.phien?'hoc':'vao')+'">'+(S.phien?'Về góc học tập':'Đăng nhập')+'</button></div>'}
 
@@ -205,12 +210,12 @@ function khiThay(n,f){if(!('IntersectionObserver'in window))return f();var o=new
 /* ===== Trang chủ ===== */
 function gtkl(b,an){return b.gt?'<table class="gtkl"><tr><th scope="row">GT</th><td>'+b.gt.join('<br>')+'</td></tr><tr><th scope="row">KL</th><td>'+b.kl.join('<br>')+'</td></tr></table>':''}
 TR.chu=function(){
-  app.innerHTML='<section class="mo oli"><div class="w"><div><h1>Đừng bỏ trống <em>bài Hình nữa!</em></h1><p class="dan">Khóa Hình học từ lớp 6 đến lớp 9, 40 buổi. Mỗi hình được vẽ từng nét, mỗi bài được giải từng dòng, làm đến khi quen tay.</p><div class="hang"><button class="nut v" data-go="ky">Đăng ký học thử miễn phí</button><button class="nut t" data-go="vao">Học sinh đăng nhập</button></div><p class="duoi">Đăng ký xong, em nhắn Zalo cho cô để được cấp tài khoản. Học thử 1 buổi miễn phí.</p>'+(window.LA_WEB&&!laApp?'<div class="qr"><img src="qr.png" width="190" height="190" alt="Mã QR mở trang khóa Hình học trên điện thoại"><p><b>Quét mã để học trên điện thoại</b>Mở Camera hoặc Zalo, đưa vào mã là tới trang này.</p></div>':'')+'</div>'+
+  app.innerHTML='<section class="mo oli"><div class="w"><div><h1>Đừng bỏ trống <em>bài Hình nữa!</em></h1><p class="dan">Khóa Hình học từ lớp 6 đến lớp 9, 40 buổi. Mỗi hình được vẽ từng nét, mỗi bài được giải từng dòng, làm đến khi quen tay.</p><div class="hang">'+nutZalo('Đăng ký học thử miễn phí','v')+'<button class="nut t" data-go="vao">Học sinh đăng nhập</button></div><p class="duoi">Bấm đăng ký là mở Zalo cô Yến Thy, '+ZALO+'. Em nhắn tên và lớp để cô xếp buổi học thử.</p>'+(window.LA_WEB&&!laApp?'<div class="qr"><img src="qr.png" width="190" height="190" alt="Mã QR mở trang khóa Hình học trên điện thoại"><p><b>Quét mã để học trên điện thoại</b>Mở Camera hoặc Zalo, đưa vào mã là tới trang này.</p></div>':'')+'</div>'+
   '<div class="to"><div class="toan" id="mde">'+MAU.de.map(function(x){return'<p>'+x+'</p>'}).join('')+'</div><div class="hinh" style="border:0" id="mh"></div><div class="lgi toan" id="mg"></div></div></div></section>'+
   '<section class="muc"><div class="w"><h2>Một buổi học 90 phút diễn ra thế nào?</h2><p class="gt1">Buổi nào cũng đi theo năm bước, nên em luôn biết mình đang ở đâu và cần làm gì tiếp.</p><ol class="buoc"><li><b>Khởi động</b><span>5 câu ngắn, để biết trước khi học em làm được bao nhiêu.</span></li><li><b>Lý thuyết</b><span>Đọc từng ý, hình hiện ra đúng lúc.</span></li><li><b>Bài theo dạng</b><span>Cô giải mẫu từng nét trên lớp, em tự làm các bài giống như vậy.</span></li><li><b>Trắc nghiệm</b><span>20 câu, chấm ngay, giải thích từng câu sai.</span></li><li><b>So lại</b><span>Xem mình tiến bộ bao nhiêu so với lúc khởi động.</span></li></ol></div></section>'+
   '<section class="muc n"><div class="w hai"><div><h2>Tiến bộ nhìn thấy được sau mỗi buổi</h2><p class="gt1" style="margin:0">Đầu buổi em làm 5 câu. Cuối buổi, đúng 5 câu ấy xuất hiện lại trong bài trắc nghiệm. Em chỉ so với chính mình, không xếp hạng với bạn khác.</p></div><div class="so2"><div class="thanh"><span>Trước khi học</span><i><u class="c" style="width:40%"></u></i><b>2/5</b></div><div class="thanh"><span>Sau khi học</span><i><u style="width:100%"></u></i><b>5/5</b></div><p style="color:var(--mo);font-size:15px">Hình minh họa cách web hiển thị kết quả.</p></div></div></section>'+
   '<section class="muc"><div class="w"><h2>Lộ trình bốn chặng</h2><p class="gt1">Em hổng ở lớp nào thì học khóa của lớp đó. Cô ghi danh em vào khóa và mở từng buổi theo tiến độ.</p><div class="ld">'+CH.map(function(c,i){var o='';for(var b=c[2];b<=c[3];b++)o+='<li><b>'+b+'</b>'+BUOI[b-1]+'</li>';return'<details'+(i?'':' open')+'><summary>'+c[0]+': '+c[1]+'<span>'+(c[3]-c[2]+1)+' buổi</span></summary><ol>'+o+'</ol></details>'}).join('')+'</div></div></section>'+
-  oCai()+'<section class="cuoi oli"><div class="w"><h2>Muốn thử một buổi?</h2><p style="margin-top:8px;color:#E3F1E8">Ba mẹ nhắn Zalo tên và lớp của con cho cô Yến Thy:</p><a class="zl" target="_blank" rel="noopener" href="https://zalo.me/'+ZALO.replace(/\s/g,'')+'">'+ZALO+'</a><button class="nut v" data-go="ky">Đăng ký tài khoản</button></div></section>'+
+  oCai()+'<section class="cuoi oli"><div class="w"><h2>Muốn thử một buổi?</h2><p style="margin-top:8px;color:#E3F1E8">Ba mẹ nhắn Zalo tên và lớp của con cho cô Yến Thy:</p><a class="zl" target="_blank" rel="noopener" href="https://zalo.me/'+ZALO.replace(/\s/g,'')+'">'+ZALO+'</a>'+nutKy(daNoi()?'Đăng ký tài khoản':'Nhắn Zalo cho cô','v')+'</div></section>'+
   '<footer><div class="w"><span>Cô Nguyễn Yến Thy, giáo viên Toán THCS. Tâm Trí Education.</span><button class="lk" data-go="co">Dành cho cô</button></div></footer>';
   var d=dung,h=new Hinh($('#mh'),MAU.f,'Hình vẽ của bài mẫu'),g=$('#mg');
   function cau(i){if(d!==dung)return;if(i>=MAU.g.length)return;var p=g.children[i+1];p.style.visibility='visible';p.classList.add('m');
