@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math English Coach</title>
+<meta name="claude:search" content="A phone app for practising English pronunciation for teaching middle-school mathematics. Users hear vocabulary for every textbook lesson from grade 6 to 9, math symbols read aloud and classroom sentences, then speak and get a sound-by-sound analysis with tips for fixing each mistake. Includes a lesson script for shadowing and a guide to difficult sounds. Green and white, like a pronunciation coach app.">
+<meta name="theme-color" content="#0d6b45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Math English">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1611);--ink:light-dark(#13251c,#e5f0e9);--mute:light-dark(#5b6d63,#9db3a6);--g:light-dark(#0d6b45,#3cc285);--gd:#0d6b45;--t:light-dark(#eaf5ee,#14261c);--line:light-dark(#d5e6db,#24392d);--acc:#f2b51b;--bad:light-dark(#c8371e,#ff7a62);--warn:light-dark(#a86a00,#f2b51b);--card:light-dark(#fff,#111f18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ipa,.ph i,.iss b.s{font-family:"Noto Sans","Segoe UI","Lucida Sans Unicode","DejaVu Sans",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--gd);color:#fff;padding:18px 16px 22px}
+.hd{max-width:960px;margin:auto;display:flex;gap:14px;align-items:center}
+.logo{width:52px;height:52px;flex:none;border-radius:50%;background:var(--acc);color:#0d3b27;display:grid;place-items:center;font-weight:800;font-size:22px}
+header h1{margin:0;font-size:clamp(24px,5vw,34px);line-height:1.05;font-weight:800}
+header p{margin:4px 0 0;font-size:14px;color:#cfe9da}
+.gear{margin-left:auto;background:#ffffff1f;border:0;border-radius:12px;width:44px;height:44px;display:grid;place-items:center;flex:none;color:#fff}
+.hint{max-width:960px;margin:12px auto 0;font-size:14px;color:#e2f3e9;background:#ffffff14;border-radius:12px;padding:10px 12px}
+.hint b{color:var(--acc)}
+</style>
+<header>
+  <div class="hd">
+    <div class="logo" aria-hidden="true">x²</div>
+    <div>
+      <h1>Math English Coach</h1>
+      <p>Nói Toán THCS bằng tiếng Anh · Cô Nguyễn Yến Thy · Tâm Trí Education</p>
+    </div>
+    <button class="gear" id="openSet" aria-label="Cài đặt giọng đọc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <div class="hint" id="hint">Bấm <b>Nghe</b> để nghe giọng chuẩn, <b>Chậm</b> để nghe kĩ, rồi bấm <b>Nói thử</b> và đọc to. App phân tích từng âm: âm đúng màu xanh, âm sai màu đỏ, kèm cách sửa và cặp từ để luyện. Chạm vào một từ để nghe riêng từ đó.</div>
+</header>
+
+<style>
+main{max-width:960px;margin:auto;padding:16px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.search{flex:1 1 220px;height:46px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card);font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px}
+.chip.on{background:var(--g);border-color:var(--g);color:var(--bg)}
+.count{font-size:13px;color:var(--mute);margin:0 0 10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.card.cur{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.card.wide{grid-column:1/-1;background:var(--t);border-color:transparent}
+.card .top{display:flex;gap:8px;align-items:flex-start}
+.card .top>div{flex:1}
+.tag{font-size:12px;font-weight:700;color:var(--g);background:var(--t);border-radius:8px;padding:2px 8px;display:inline-block;margin-bottom:4px}
+.en{margin:0;font-size:21px;line-height:1.25;font-weight:700}
+.en.sent{font-size:18px;font-weight:600}
+.expr{font-size:24px;font-weight:700;font-family:"Cambria Math","Times New Roman",serif;color:var(--g)}
+.ipa{color:var(--g);font-size:16px}
+.vi{color:var(--mute);font-size:15px}
+.ex{background:var(--t);border-radius:12px;padding:8px 10px;font-size:15px;display:flex;gap:8px;align-items:flex-start}
+.ex span{flex:1}
+.w{cursor:pointer;border-radius:6px;padding:0 1px}
+.w:hover{background:var(--t)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.b{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.b svg{flex:none}
+.b.pri{background:var(--g);border-color:var(--g);color:var(--bg)}
+.b.mic.on,.b.rec.on{background:var(--bad);border-color:var(--bad);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--bad) 25%,transparent)}}
+.sm{width:42px;padding:0;justify-content:center}
+.star{border:0;background:none;width:42px;height:42px;display:grid;place-items:center;color:var(--mute);flex:none}
+.star.on{color:var(--acc)}
+.best{margin-left:auto;font-size:12px;font-weight:700;color:var(--mute)}
+.best.hi{color:var(--g)}
+.empty{color:var(--mute);text-align:center;padding:40px 10px}
+</style>
+
+<style>
+.res:empty{display:none}
+.res{border-top:1px dashed var(--line);padding-top:10px;font-size:14px;display:flex;flex-direction:column;gap:10px}
+.score{display:flex;align-items:center;gap:12px}
+.ring{--p:0;--c:var(--g);width:62px;height:62px;flex:none;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring span{width:50px;height:50px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:17px}
+.score .lbl{font-weight:700;font-size:15px}
+.score small{display:block;color:var(--mute);font-weight:500}
+.wds{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-start}
+.wd{display:inline-flex;flex-direction:column;align-items:flex-start}
+.wd>.w{font-weight:700;font-size:16px}
+.wd.ok>.w{color:var(--g)}
+.wd.no>.w{color:var(--bad)}
+.ph{display:flex;gap:1px;font-size:13px}
+.ph i{font-style:normal;padding:0 2px;border-radius:4px;color:var(--g)}
+.ph i.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad);font-weight:700;text-decoration:underline}
+.iss{border-left:4px solid var(--bad);background:var(--t);border-radius:0 12px 12px 0;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.iss .h{font-weight:600}
+.iss b.s{font-size:16px;color:var(--bad)}
+.iss p{margin:0;color:var(--ink);font-size:14px}
+.pairs{display:flex;flex-wrap:wrap;gap:6px}
+.pairs button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-height:38px;padding:0 10px;font-size:14px;font-weight:600}
+.pairs button.go{border-color:var(--g);color:var(--g)}
+.heard{color:var(--mute)}
+.live{color:var(--bad);font-weight:600}
+.good{color:var(--g);font-weight:700}
+audio{width:100%;height:40px}
+</style>
+
+<style>
+.lhead{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.lsel{display:flex;gap:8px;align-items:center}
+.lsel select{flex:1;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 10px;font-size:15px;font-weight:600}
+.lsel .b{min-height:48px;width:48px;padding:0;justify-content:center;flex:none}
+.ltitle{margin:6px 0 0;font-size:clamp(20px,4.4vw,26px);line-height:1.2}
+.lch{color:var(--mute);font-size:14px}
+.lbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbar .b.on{background:var(--acc);border-color:var(--acc);color:#13251c}
+</style>
+<main>
+  <section id="v-vocab" class="view">
+    <div class="tools"><input id="q-vocab" class="search" type="search" placeholder="Tìm từ trong cả lớp 6–9 (tiếng Anh hoặc Việt)…" aria-label="Tìm từ vựng"></div>
+    <div class="chips" id="c-vocab"></div>
+    <div class="lhead" id="lhead">
+      <div class="lsel"><button class="b" id="pv" aria-label="Bài trước">‹</button><select id="lessonSel" aria-label="Chọn bài"></select><button class="b" id="nx" aria-label="Bài sau">›</button></div>
+      <h2 class="ltitle" id="lt"></h2><div class="lch" id="lch"></div>
+      <div class="lbar"><button class="b" id="autoV"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Đọc lần lượt cả bài</span></button><span class="count" id="n-vocab" style="margin:0"></span></div>
+    </div>
+    <div class="list" id="l-vocab"><p class="empty">Đang tải dữ liệu…</p></div>
+  </section>
+  <section id="v-sym" class="view" hidden>
+    <div class="tools"><input id="q-sym" class="search" type="search" placeholder="Tìm biểu thức, ký hiệu…" aria-label="Tìm ký hiệu"></div>
+    <div class="chips" id="c-sym"></div>
+    <p class="count" id="n-sym"></p>
+    <div class="list" id="l-sym"></div>
+  </section>
+  <section id="v-cls" class="view" hidden>
+    <div class="tools"><input id="q-cls" class="search" type="search" placeholder="Tìm mẫu câu giao tiếp…" aria-label="Tìm mẫu câu"></div>
+    <div class="chips" id="c-cls"></div>
+    <p class="count" id="n-cls"></p>
+    <div class="list" id="l-cls"></div>
+  </section>
+
+<style>
+.xsel{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.xsel select{flex:1;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 10px;font-size:15px;font-weight:600}
+.xhead{margin:4px 0 12px}
+.xhead h2{margin:0;font-size:clamp(20px,4.4vw,26px);line-height:1.2}
+.xhead div{color:var(--mute);font-size:14px}
+.xc{background:var(--card);border:1.5px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.xc>summary{list-style:none;cursor:pointer;padding:14px;display:flex;gap:10px;align-items:baseline}
+.xc>summary::-webkit-details-marker{display:none}
+.xc>summary b{color:var(--g);font-size:17px;flex:none}
+.xc>summary span{color:var(--mute);font-size:14px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xc>summary .sc{flex:none;font-weight:700;color:var(--g);font-size:13px}
+.xc[open]>summary{border-bottom:1px solid var(--line)}
+.xb{padding:6px 14px 14px}
+.xb h4{margin:14px 0 6px;font-size:14px;color:var(--mute);text-transform:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.xb h4 .b{min-height:36px;font-size:13px}
+.xb h4 .b.on{background:var(--acc);border-color:var(--acc);color:#13251c}
+.ln{border-left:3px solid var(--line);padding:6px 0 6px 10px;margin:4px 0;display:flex;flex-direction:column;gap:4px}
+.ln.cur{border-left-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.ln .m{font-size:17px;line-height:1.6;font-family:"Cambria Math","Times New Roman",serif}
+.ln .rd{font-size:14px;color:var(--g)}
+.ln .rd .ck{cursor:pointer;border-radius:6px;padding:1px 2px}
+.ln .rd .ck:hover{background:var(--t)}
+.ln .rd i{font-style:normal;color:var(--acc);font-weight:800;padding:0 3px}
+.ln .ip{font-size:14px;color:var(--mute)}
+.ln .acts .b{min-height:36px;font-size:13px;padding:0 10px}
+.ln .acts .best{margin-left:4px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.85em;line-height:1.15}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+.xnote{font-size:13px;color:var(--mute);background:var(--t);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+</style>
+  <section id="v-ex" class="view" hidden>
+    <div class="xnote">Lời giải tiếng Anh cho các bài trong SGK Toán Kết nối tri thức. Mỗi dòng có cách đọc (dấu <b style="color:var(--acc)">|</b> là chỗ ngắt hơi – chạm vào từng cụm để nghe riêng cụm đó), nút xem phiên âm có trọng âm, và nút Nói thử để phân tích phát âm.</div>
+    <div class="xsel"><select id="xBook" aria-label="Chọn chương"></select></div>
+    <div class="xsel"><button class="b" id="xpv" aria-label="Bài trước" style="min-height:48px;width:48px;justify-content:center;padding:0">‹</button><select id="xLesson" aria-label="Chọn bài"></select><button class="b" id="xnx" aria-label="Bài sau" style="min-height:48px;width:48px;justify-content:center;padding:0">›</button></div>
+    <div class="xhead" id="xHead"></div>
+    <div id="xList"><p class="empty">Đang tải lời giải…</p></div>
+  </section>
+
+<style>
+.lsn{background:var(--t);border-radius:22px;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.lsn .meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);font-weight:600}
+.lsn .big{font-size:clamp(22px,5vw,32px);line-height:1.3;font-weight:700;margin:0}
+.lsn .res{background:var(--card);border-radius:14px;padding:10px;border:0}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.ctl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ctl .b{justify-content:center;flex-direction:column;gap:2px;min-height:58px;font-size:12px;padding:4px}
+.auto{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.auto .b{min-height:48px}
+.auto .b.on{background:var(--acc);border-color:var(--acc);color:#13251c}
+.auto small{color:var(--mute);flex:1 1 200px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.script{margin-top:18px}
+.script h3{font-size:16px;margin:18px 0 6px}
+.script ol{margin:0;padding-left:22px}
+.script li{padding:4px 0;cursor:pointer;font-size:15px}
+.script li.cur{color:var(--g);font-weight:700}
+.script li .d{color:var(--g);font-weight:800;margin-left:4px}
+</style>
+  <section id="v-lsn" class="view" hidden>
+    <div class="chips" id="stages"></div>
+    <div class="lsn" id="lsnBox">
+      <div class="meta"><span id="lStage"></span><span id="lPos"></span></div>
+      <div class="prog"><i id="lBar"></i></div>
+      <p class="big" id="lEn"></p>
+      <div class="vi" id="lVi"></div>
+      <div class="res" id="lRes"></div>
+      <div class="ctl">
+        <button class="b" id="lPrev" aria-label="Câu trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>Trước</button>
+        <button class="b pri" id="lPlay"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>Nghe</button>
+        <button class="b" id="lSlow"><b style="font-size:15px">0.7×</b>Chậm</button>
+        <button class="b mic" id="lMic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg>Nói thử</button>
+        <button class="b" id="lNext" aria-label="Câu sau"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>Sau</button>
+      </div>
+      <div class="auto">
+        <button class="b" id="lAuto"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Tự động: nghe → nhại lại</span></button>
+        <small>App đọc từng câu rồi dừng cho cô nói lại (shadowing), tự chuyển câu – như đang đứng lớp cả tiết.</small>
+      </div>
+    </div>
+    <div class="script" id="script"></div>
+    <p class="note">Kịch bản mẫu cho mục 1 “Phương trình một ẩn” (Bài 25, Toán 8 KNTT); ví dụ 3x − 1 = x + 3 và 2x + 5 = 3 là ví dụ minh hoạ, cô có thể thay bằng ví dụ trong giáo án của mình.</p>
+  </section>
+
+<style>
+.snd{display:flex;flex-direction:column;gap:12px}
+.snd .card{gap:10px}
+.snd .top>div.sym{flex:none;min-width:64px}
+.sym{font-size:30px;font-weight:800;color:var(--g);line-height:1}
+.snd h3{margin:0;font-size:18px}
+.snd .how{margin:0}
+.snd .err{margin:0;color:var(--bad);font-size:14px}
+.snd .lab{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.intro{background:var(--t);border-radius:16px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+</style>
+  <section id="v-snd" class="view" hidden>
+    <div class="intro">Đây là các âm người Việt hay phát âm sai khi nói tiếng Anh. Khi cô bấm <b>Nói thử</b> ở bất kì thẻ nào, app dò xem âm nào bị máy nghe nhầm và dẫn về đúng mục này để luyện. Phân tích dựa trên những gì máy nhận dạng giọng nói nghe được, nên chỉ là gần đúng: hãy dùng nó để biết cần luyện âm nào, còn cách nghe chuẩn nhất vẫn là nhại thật sát giọng mẫu.</div>
+    <div class="snd" id="l-snd"></div>
+  </section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--t);border-radius:16px;padding:12px}
+.stat b{display:block;font-size:28px;line-height:1.1;color:var(--g)}
+.stat span{font-size:13px;color:var(--mute)}
+.weak{margin:0 0 14px;font-size:14px}
+.weak .pairs{margin-top:6px}
+</style>
+  <section id="v-rev" class="view" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="weak" id="weakSnd"></div>
+    <div class="chips" id="c-rev"></div>
+    <p class="count" id="n-rev"></p>
+    <div class="list" id="l-rev"></div>
+  </section>
+</main>
+
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:4px 2px calc(4px + env(safe-area-inset-bottom));z-index:5}
+nav.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 1px;font-size:10.5px;font-weight:600;color:var(--mute);border-radius:12px;min-height:56px;line-height:1.2;text-align:center}
+nav.tabs button.on{color:var(--g);background:var(--t)}
+</style>
+<nav class="tabs" id="tabs">
+  <button data-v="vocab" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Từ vựng</button>
+  <button data-v="sym"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h6M8 4v6M14 7h5M14 16h5M14 19h5M5 16l5 5M10 16l-5 5"/></svg>Ký hiệu</button>
+  <button data-v="cls"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Giao tiếp</button>
+  <button data-v="ex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>Bài tập</button>
+  <button data-v="lsn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Cả tiết</button>
+  <button data-v="snd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg>Âm khó</button>
+  <button data-v="rev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Ôn tập</button>
+</nav>
+
+<style>
+.ov{position:fixed;inset:0;background:#0008;z-index:10;display:grid;place-items:end center}
+.ov[hidden]{display:none}
+.sheet{background:var(--bg);width:min(560px,100%);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.sheet h2{margin:0 0 12px;font-size:22px}
+.row{margin:14px 0}
+.row label{display:block;font-weight:600;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.seg button.on{background:var(--g);color:var(--bg);border-color:var(--g)}
+select,input[type=range]{width:100%}
+.sheet select{height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+.sheet .acts{margin-top:16px}
+.sheet small{color:var(--mute);display:block;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;max-width:90vw}
+.toast[hidden]{display:none}
+</style>
+<div class="ov" id="ov" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="setT">
+    <h2 id="setT">Cài đặt giọng đọc</h2>
+    <div class="row"><label>Giọng</label>
+      <div class="seg" id="accent"><button data-a="en-US">Anh – Mỹ</button><button data-a="en-GB">Anh – Anh</button></div></div>
+    <div class="row"><label for="voice">Người đọc</label><select id="voice"></select>
+      <small id="voiceNote">Chọn giọng có chữ “Google”, “Natural”, “Enhanced” để nghe tự nhiên nhất.</small></div>
+    <div class="row"><label for="rate">Tốc độ đọc: <span id="rateV"></span></label><input id="rate" type="range" min="0.5" max="1.3" step="0.05"></div>
+    <div class="row"><label for="gap">Thời gian chờ cô nhại lại (chế độ tự động): <span id="gapV"></span></label><input id="gap" type="range" min="1" max="3" step="0.1"></div>
+    <div class="row"><label>Micro chấm điểm</label><div id="micInfo" class="vi"></div></div>
+    <div class="acts">
+      <button class="b pri" id="testV">Nghe thử</button>
+      <button class="b" id="resetP">Xoá điểm đã luyện</button>
+      <button class="b" id="closeSet" style="margin-left:auto">Xong</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="data.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>

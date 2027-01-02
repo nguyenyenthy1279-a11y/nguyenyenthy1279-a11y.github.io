@@ -1,0 +1,20 @@
+{
+ "name": "Math English Coach – Cô Yến Thy",
+ "short_name": "Math English",
+ "description": "Luyện phát âm từ vựng, ký hiệu và mẫu câu dạy Toán THCS bằng tiếng Anh",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#0d6b45",
+ "lang": "vi",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any maskable"
+  }
+ ]
+}
